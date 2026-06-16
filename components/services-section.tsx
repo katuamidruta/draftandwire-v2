@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState, useEffect } from "react"
+import { RevealText } from "./reveal-text"
 
 const services = [
   {
@@ -111,42 +112,19 @@ function ServiceRow({
 }
 
 export function ServicesSection() {
-  const headerRef = useRef<HTMLDivElement>(null)
-  const [headerInView, setHeaderInView] = useState(false)
-
-  useEffect(() => {
-    const el = headerRef.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setHeaderInView(true)
-      },
-      { threshold: 0.1 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
   return (
     <section className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
       <div className="max-w-6xl mx-auto">
-        <div
-          ref={headerRef}
-          className="mb-16"
-          style={{
-            opacity: headerInView ? 1 : 0,
-            transform: headerInView ? "translateY(0)" : "translateY(28px)",
-            transition: "opacity 0.7s ease, transform 0.7s ease",
-          }}
-        >
+        <div className="mb-16">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-black/50 mb-4">
             <span className="w-8 h-px bg-black/30" />
             SERVICES
           </span>
           <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-            What we do.
-            <br />
-            <span className="text-black/40">Eight services, one standard.</span>
+            <RevealText as="span" className="block">What we do.</RevealText>
+            <RevealText as="span" className="block text-black/40" delay={180}>
+              Eight services, one standard.
+            </RevealText>
           </h2>
         </div>
 

@@ -6,7 +6,7 @@ export function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         {/* Brand */}
         <div>
-          <span className="font-sans font-medium text-sm tracking-tight">Draft & Wire</span>
+          <span className="font-sans font-medium text-sm tracking-tight">Draft &amp; Wire</span>
           <p className="text-xs text-black/45 tracking-widest mt-1 uppercase">Research. Write. Distribute.</p>
         </div>
 
@@ -30,7 +30,7 @@ export function Footer() {
       </div>
 
       <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-black/[0.04]">
-        <span className="text-xs text-black/40">© 2026 Draft & Wire. All rights reserved.</span>
+        <span className="text-xs text-black/40">© 2026 Draft &amp; Wire. All rights reserved.</span>
       </div>
     </footer>
   )

@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowRight } from "lucide-react"
+import { RevealText } from "@/components/reveal-text"
 
 export const metadata: Metadata = {
   title: "About — Draft & Wire",
@@ -14,15 +16,30 @@ export default function AboutPage() {
       {/* Header */}
       <div className="px-6 md:px-12 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-black/50 mb-6">
-            <span className="w-8 h-px bg-black/30" />
-            ABOUT
-          </span>
-          <h1 className="text-5xl md:text-7xl font-light tracking-tight leading-[0.95]">
-            A studio built
-            <br />
-            <span className="text-black/40">for serious work.</span>
-          </h1>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="inline-flex items-center gap-3 text-sm font-mono text-black/50 mb-6">
+                <span className="w-8 h-px bg-black/30" />
+                ABOUT
+              </span>
+              <h1 className="text-5xl md:text-7xl font-light tracking-tight leading-[0.95]">
+                <RevealText as="span" className="block">A studio built</RevealText>
+                <RevealText as="span" className="block text-black/40" delay={180}>
+                  for serious work.
+                </RevealText>
+              </h1>
+            </div>
+            <div className="hidden lg:flex justify-end">
+              <Image
+                src="/logo-transparent.png"
+                alt="Draft & Wire"
+                width={400}
+                height={188}
+                className="object-contain opacity-80"
+                priority
+              />
+            </div>
+          </div>
         </div>
       </div>
 

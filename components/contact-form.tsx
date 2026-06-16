@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { ArrowRight, ChevronDown, Check } from "lucide-react"
 
 const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? ""
 
@@ -13,9 +14,13 @@ const services = [
 ]
 
 const inputClass =
-  "w-full bg-white border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/25 transition-colors placeholder:text-black/25"
+  "w-full bg-white border border-black/10 rounded-xl px-4 py-3.5 text-sm text-black/80 focus:outline-none focus:border-black/30 focus:shadow-[0_0_0_4px_rgba(0,0,0,0.03)] transition-all placeholder:text-black/30"
+
+const labelClass =
+  "text-[11px] tracking-widest text-black/50 uppercase block mb-2.5"
 
 export function ContactForm() {
+  const [mounted, setMounted] = useState(false)
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle")
   const [form, setForm] = useState({
     name: "",
@@ -23,7 +28,13 @@ export function ContactForm() {
     company: "",
     service: "",
     message: "",
+    _gotcha: "", // honeypot — humans never see this
   })
+
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 50)
+    return () => clearTimeout(t)
+  }, [])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -33,6 +44,12 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
+    // Honeypot tripped — silently accept, never send (bots think they succeeded)
+    if (form._gotcha) {
+      setStatus("done")
+      return
+    }
 
     if (!FORM_ENDPOINT) {
       const body = encodeURIComponent(
@@ -57,20 +74,37 @@ export function ContactForm() {
 
   if (status === "done") {
     return (
-      <div className="inline-flex items-center gap-3 px-6 py-4 rounded-xl border border-black/10 bg-white text-black/60 text-sm">
-        <div className="w-1.5 h-1.5 rounded-full bg-black/30" />
-        Thank you. We&apos;ll be in touch within one business day.
+      <div
+        className="flex flex-col items-start gap-5 rounded-2xl border border-black/10 bg-white px-8 py-12"
+        style={{ animation: "fadeUp 0.6s ease both" }}
+      >
+        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#111]">
+          <Check className="w-5 h-5 text-white" strokeWidth={2.5} />
+        </div>
+        <div>
+          <h3 className="text-2xl font-light tracking-tight mb-2">Message sent.</h3>
+          <p className="text-base text-black/50 leading-relaxed max-w-sm">
+            Thank you for reaching out. We&apos;ll be in touch within one business day
+            with a clear scope and quote.
+          </p>
+        </div>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid sm:grid-cols-2 gap-4">
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-5"
+      style={{
+        opacity: mounted ? 1 : 0,
+        transform: mounted ? "translateY(0)" : "translateY(8px)",
+        transition: "opacity 0.7s ease, transform 0.7s ease",
+      }}
+    >
+      <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label className="text-[11px] tracking-widest text-black/30 uppercase block mb-2">
-            Name *
-          </label>
+          <label className={labelClass}>Name *</label>
           <input
             name="name"
             value={form.name}
@@ -81,9 +115,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className="text-[11px] tracking-widest text-black/30 uppercase block mb-2">
-            Email *
-          </label>
+          <label className={labelClass}>Email *</label>
           <input
             type="email"
             name="email"
@@ -97,9 +129,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="text-[11px] tracking-widest text-black/30 uppercase block mb-2">
-          Company / Website
-        </label>
+        <label className={labelClass}>Company / Website</label>
         <input
           name="company"
           value={form.company}
@@ -110,28 +140,29 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="text-[11px] tracking-widest text-black/30 uppercase block mb-2">
-          Service
-        </label>
-        <select
-          name="service"
-          value={form.service}
-          onChange={handleChange}
-          className={`${inputClass} appearance-none cursor-pointer`}
-        >
-          <option value="">Select a service</option>
-          {services.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <label className={labelClass}>Service</label>
+        <div className="relative">
+          <select
+            name="service"
+            value={form.service}
+            onChange={handleChange}
+            className={`${inputClass} appearance-none cursor-pointer pr-10 ${
+              form.service ? "text-black/80" : "text-black/30"
+            }`}
+          >
+            <option value="">Select a service</option>
+            {services.map((s) => (
+              <option key={s} value={s} className="text-black/80">
+                {s}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/40" />
+        </div>
       </div>
 
       <div>
-        <label className="text-[11px] tracking-widest text-black/30 uppercase block mb-2">
-          What do you need? *
-        </label>
+        <label className={labelClass}>What do you need? *</label>
         <textarea
           name="message"
           value={form.message}
@@ -143,18 +174,39 @@ export function ContactForm() {
         />
       </div>
 
+      {/* Honeypot — hidden from humans, catches bots */}
+      <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input
+            type="text"
+            name="_gotcha"
+            value={form._gotcha}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
+
       {status === "error" && (
-        <p className="text-sm text-black/40">
-          Something went wrong. Email us directly at hello@draftandwire.com
+        <p className="text-sm text-black/50">
+          Something went wrong. Email us directly at{" "}
+          <a href="mailto:hello@draftandwire.com" className="underline underline-offset-2 hover:text-black">
+            hello@draftandwire.com
+          </a>
         </p>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="bg-[#111] text-white rounded-full py-3 px-8 text-sm hover:bg-[#333] transition-colors tracking-widest disabled:opacity-50 self-start"
+        className="group inline-flex items-center justify-center bg-[#111] text-white rounded-full h-14 px-8 text-base hover:bg-[#333] transition-colors disabled:opacity-50 self-start"
       >
-        {status === "submitting" ? "Sending..." : "Send →"}
+        {status === "submitting" ? "Sending..." : "Send message"}
+        {status !== "submitting" && (
+          <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+        )}
       </button>
     </form>
   )

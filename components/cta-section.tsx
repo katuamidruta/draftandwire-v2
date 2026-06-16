@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { RevealText } from "./reveal-text"
 
 export function CTASection() {
   const [mouse, setMouse] = useState({ x: 50, y: 50 })
@@ -56,9 +57,12 @@ export function CTASection() {
           <div className="absolute bottom-0 left-0 w-24 h-24 border-t border-r border-black/10" />
 
           <div className="relative z-10 px-8 lg:px-16 py-16 lg:py-24">
-            <h2 className="text-4xl lg:text-7xl font-light tracking-tight leading-[0.95] mb-8">
+            <RevealText
+              as="h2"
+              className="text-4xl lg:text-7xl font-light tracking-tight leading-[0.95] mb-8"
+            >
               Ready to be seen?
-            </h2>
+            </RevealText>
             <p className="text-xl text-black/50 mb-12 max-w-xl leading-relaxed">
               Tell us about your project. We&apos;ll respond within one business day.
             </p>
@@ -69,6 +73,9 @@ export function CTASection() {
               Get a Quote
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
+            <p className="text-sm text-black/40 mt-6 font-mono">
+              No calls. Response within one business day.
+            </p>
           </div>
         </div>
       </div>
