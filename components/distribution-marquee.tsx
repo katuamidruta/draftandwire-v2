@@ -7,22 +7,25 @@ const outlets = [
   "Associated Press",
   "Business Insider",
   "Benzinga",
-  "MarketWatch",
-  "Reuters",
-  "Fortune",
-  "USA Today",
+  "Google News",
+  "Street Insider",
   "Investing.com",
 ]
+
+// Repeat the set enough times that one animated half (-50%) always overflows the
+// widest viewport — keeps the loop gapless even with a short outlet list.
+// Duration scales with REPEAT (24 * REPEAT = 48s at the original 2×) so speed is unchanged.
+const REPEAT = 6
 
 function Row({ items, reverse = false, muted = false }: { items: string[]; reverse?: boolean; muted?: boolean }) {
   return (
     <div className="flex overflow-hidden">
       <div
         className="flex shrink-0"
-        style={{ animation: `${reverse ? "marqueeRight" : "marqueeLeft"} 48s linear infinite` }}
+        style={{ animation: `${reverse ? "marqueeRight" : "marqueeLeft"} ${24 * REPEAT}s linear infinite` }}
       >
-        {[0, 1].map((rep) => (
-          <div key={rep} className="flex shrink-0" aria-hidden={rep === 1}>
+        {Array.from({ length: REPEAT }).map((_, rep) => (
+          <div key={rep} className="flex shrink-0" aria-hidden={rep !== 0}>
             {items.map((o) => (
               <div
                 key={`${o}-${rep}`}
