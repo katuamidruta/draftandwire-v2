@@ -56,10 +56,10 @@ const tokens: Token[] = [
 ]
 
 export function Manifesto() {
-  const ref = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const el = ref.current
+    const el = sectionRef.current
     if (!el) return
     const words = el.querySelectorAll<HTMLElement>(".karaoke-word")
 
@@ -68,6 +68,8 @@ export function Manifesto() {
       return
     }
 
+    // Pin the section while the words ink in, Reboot-style: the page holds
+    // still for ~1.6 viewports of scroll so the sentence can be read.
     const tween = gsap.fromTo(
       words,
       { color: "var(--karaoke-dim)", autoAlpha: 0.9 },
@@ -78,8 +80,9 @@ export function Manifesto() {
         ease: "none",
         scrollTrigger: {
           trigger: el,
-          start: "top 72%",
-          end: "bottom 55%",
+          start: "top 56px", // just under the fixed masthead
+          end: "+=160%",
+          pin: true,
           scrub: 1,
         },
       }
@@ -91,8 +94,8 @@ export function Manifesto() {
   }, [])
 
   return (
-    <section className="border-t border-[var(--rule-strong)]">
-      <div ref={ref} className="px-5 lg:px-8 py-24 lg:py-40 max-w-6xl">
+    <section ref={sectionRef} className="border-t border-[var(--rule-strong)]">
+      <div className="px-5 lg:px-8 max-w-6xl min-h-[calc(100vh-3.5rem)] flex flex-col justify-center py-16">
         <p className="bs-micro mb-10">2.0 — How we work</p>
         <p className="bs-display text-[clamp(1.9rem,5.2vw,4.4rem)] leading-[1.12]">
           {tokens.map((tok, i) => {
