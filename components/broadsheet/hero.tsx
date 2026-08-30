@@ -22,22 +22,25 @@ export function Hero() {
 
   return (
     <section className="pt-14">
-      {/* Mega wordmark — deliberately grazes the viewport edges */}
-      <div className="overflow-hidden px-1 pt-14 lg:pt-24 pb-2">
-        <h1
-          ref={wordmarkRef}
-          className="bs-display whitespace-nowrap text-[clamp(3.2rem,12.6vw,12.5rem)] leading-[0.9]"
-        >
-          Draft &amp; Wire
-        </h1>
-      </div>
+      {/* Odin first screen: one full viewport — open paper above, the
+          wordmark settles low, micro-row + rules + ticker anchor the base */}
+      <div className="min-h-[calc(100vh-3.5rem)] flex flex-col justify-end">
+        <div className="overflow-hidden px-1 pb-2">
+          <h1
+            ref={wordmarkRef}
+            className="bs-display whitespace-nowrap text-[clamp(3.2rem,12.6vw,12.5rem)] leading-[0.9]"
+          >
+            Draft &amp; Wire
+          </h1>
+        </div>
 
-      <MicroRow left="Draft & Wire" right="©2026" />
-      <div className="px-0 py-3">
-        <RulesStack />
-      </div>
+        <MicroRow left="Draft & Wire" right="©2026" />
+        <div className="px-0 py-3">
+          <RulesStack />
+        </div>
 
-      <TickerBar text="Write better. Reach further." href="/#what-we-do" />
+        <TickerBar text="Write better. Reach further." href="/#what-we-do" />
+      </div>
 
       {/* Standfirst — press releases & content distribution */}
       <div className="grid lg:grid-cols-2 border-b border-[var(--rule-strong)]">
