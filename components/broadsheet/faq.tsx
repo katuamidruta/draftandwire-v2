@@ -1,8 +1,8 @@
-"use client"
-
-import { useState } from "react"
 import { SectionHead } from "./furniture"
 import { Reveal } from "./motion"
+
+/* Odin's "Does this describe you? 1.6" ledger, 1:1: lettered rows, bold
+   label left, answer right, double hairline rules between entries. */
 
 const faqs = [
   {
@@ -31,51 +31,30 @@ const faqs = [
   },
 ]
 
-function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <Reveal className="border-b border-[var(--rule-strong)]">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="w-full flex items-baseline gap-5 px-5 lg:px-8 py-6 text-left group"
-      >
-        <span className="bs-micro tabular-nums shrink-0">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span className="flex-1 text-xl lg:text-2xl font-medium tracking-tight group-hover:opacity-60 transition-opacity">
-          {q}
-        </span>
-        <span
-          className="text-2xl leading-none transition-transform duration-300 shrink-0"
-          style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
-          aria-hidden="true"
-        >
-          +
-        </span>
-      </button>
-      <div
-        className="grid transition-all duration-300 ease-out"
-        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
-      >
-        <div className="overflow-hidden">
-          <p className="px-5 lg:px-8 pb-8 pl-14 lg:pl-21 text-base leading-relaxed text-[var(--ink-soft)] max-w-2xl">
-            {a}
-          </p>
-        </div>
-      </div>
-    </Reveal>
-  )
-}
+const letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
 
 export function Faq() {
   return (
     <section id="faq">
       <SectionHead title="Common questions" number="3.1" />
-      {faqs.map((f, i) => (
-        <FaqItem key={f.q} q={f.q} a={f.a} index={i} />
-      ))}
+      <div className="px-5 lg:px-8 py-10 lg:py-14">
+        {faqs.map((f, i) => (
+          <Reveal key={f.q} delay={Math.min(i, 3) * 50}>
+            <div className="grid grid-cols-[3rem_1fr] lg:grid-cols-[4rem_1fr_1.1fr] gap-x-4 lg:gap-x-8 items-baseline border-t border-[var(--rule-strong)] pt-4">
+              <span className="font-semibold">({letters[i]})</span>
+              <p className="font-semibold text-base lg:text-lg tracking-tight border-b border-[var(--rule-strong)] pb-3">
+                {f.q}
+              </p>
+              <p className="col-start-2 lg:col-start-3 text-base leading-relaxed text-[var(--ink-soft)] border-b border-[var(--rule)] pb-3 pt-3 lg:pt-0">
+                {f.a}
+              </p>
+            </div>
+            {/* Double-rule breather between ledger entries */}
+            <div className="h-3 border-b border-[var(--rule)]" aria-hidden="true" />
+            <div className="h-6" aria-hidden="true" />
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }

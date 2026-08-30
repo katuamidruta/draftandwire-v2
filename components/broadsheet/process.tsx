@@ -95,26 +95,25 @@ export function Process() {
             </div>
           ))}
 
-          {/* Deliverable specimen — broadsheet clipping */}
+          {/* What lands in your inbox — same ledger language as the rest of the site */}
           <div className="px-5 lg:px-8 py-12">
-            <div className="border border-[color:rgba(245,244,240,0.4)] p-6 lg:p-8 max-w-md font-mono text-sm">
-              <div className="bs-micro pb-3 mb-4 border-b border-[color:rgba(245,244,240,0.25)]" style={{ color: "var(--paper)" }}>
-                deliverable.pdf
-              </div>
-              <div className="space-y-2.5 opacity-80">
-                <div className="bs-micro" style={{ color: "var(--paper)" }}>
-                  For immediate release
+            <p className="bs-micro mb-4">Every deliverable ships with</p>
+            <div className="max-w-md">
+              {[
+                ["Format", "AP Style, journalist-standard"],
+                ["Delivery", "Google Docs, ready to use"],
+                ["Distribution", "300+ outlets on request"],
+                ["Revisions", "One round included"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex items-baseline justify-between gap-6 py-3 border-t border-[color:rgba(245,244,240,0.3)]"
+                >
+                  <span className="bs-micro">{label}</span>
+                  <span className="text-base opacity-75 text-right">{value}</span>
                 </div>
-                <p className="font-medium">[Company] Announces [Product]</p>
-                <p className="opacity-60 text-xs leading-relaxed">
-                  SAN FRANCISCO — [Lead paragraph with AP Style formatting...]
-                </p>
-                <div className="pt-2 space-y-1 text-xs opacity-60">
-                  <p>● distributed: 300+ outlets</p>
-                  <p>● format: AP Style</p>
-                  <p>● turnaround: 48–72 hrs</p>
-                </div>
-              </div>
+              ))}
+              <div className="border-t border-[color:rgba(245,244,240,0.3)]" />
             </div>
           </div>
         </div>

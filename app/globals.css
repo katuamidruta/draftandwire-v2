@@ -62,7 +62,7 @@ body::before {
   --ink-faint: rgba(17, 17, 17, 0.35);
   --rule: rgba(17, 17, 17, 0.14);
   --rule-strong: rgba(17, 17, 17, 0.85);
-  --karaoke-dim: #c9c5bb;
+  --karaoke-dim: #ffffff;
   --ease-broadsheet: cubic-bezier(0.4, 0, 0, 1);
 }
 

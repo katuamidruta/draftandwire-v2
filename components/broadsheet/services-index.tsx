@@ -1,8 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { SectionHead } from "./furniture"
-import { Reveal } from "./motion"
+
+/* SuperHi "Explore" pattern, 1:1: pinned left menu of titles, right column
+   scrolls the descriptions; the active title inverts as its block passes. */
 
 type Service = {
   number: string
@@ -88,56 +90,93 @@ const services: Service[] = [
   },
 ]
 
-function ServiceRow({ service }: { service: Service }) {
-  const [open, setOpen] = useState(false)
+export function ServicesIndex() {
+  const [active, setActive] = useState(0)
+  const blockRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = blockRefs.current.indexOf(entry.target as HTMLDivElement)
+            if (idx !== -1) setActive(idx)
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    )
+    blockRefs.current.forEach((el) => el && obs.observe(el))
+    return () => obs.disconnect()
+  }, [])
+
+  const jumpTo = (i: number) => {
+    blockRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" })
+  }
 
   return (
-    <Reveal className="border-b border-[var(--rule-strong)]">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className={`group w-full text-left transition-colors duration-300 ${
-          open
-            ? "bg-[var(--ink)] text-[var(--paper)]"
-            : "hover:bg-[var(--ink)] hover:text-[var(--paper)]"
-        }`}
-      >
-        <div className="flex items-baseline gap-5 lg:gap-10 px-5 lg:px-8 py-6 lg:py-8">
-          <span className="bs-display text-3xl lg:text-6xl tabular-nums opacity-30">
-            {service.number}
-          </span>
-          <span className="bs-display flex-1 text-2xl lg:text-5xl">
-            {service.title}
-          </span>
-          <span
-            className="text-2xl lg:text-4xl leading-none transition-transform duration-300"
-            style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
-            aria-hidden="true"
-          >
-            +
-          </span>
-        </div>
-      </button>
+    <section id="services">
+      <SectionHead title="Services" number="1.2" />
 
-      <div
-        className="grid transition-all duration-400 ease-out"
-        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
-      >
-        <div className="overflow-hidden">
-          <div className="grid lg:grid-cols-2 border-t border-[var(--rule)]">
-            <div className="px-5 lg:px-8 py-8 lg:border-r border-[var(--rule)]">
-              <p className="text-base leading-relaxed text-[var(--ink-soft)]">
-                {service.description}
+      <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+        {/* Pinned menu — SuperHi Explore left panel */}
+        <div className="hidden lg:block border-r border-[var(--rule-strong)]">
+          <div className="sticky top-14 h-[calc(100vh-3.5rem)] flex flex-col justify-center gap-2 p-8">
+            {services.map((s, i) => (
+              <button
+                key={s.number}
+                type="button"
+                onClick={() => jumpTo(i)}
+                className={`group flex items-center gap-4 border px-5 py-3 text-left transition-colors duration-300 ${
+                  active === i
+                    ? "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]"
+                    : "border-[var(--rule-strong)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+                }`}
+              >
+                <span
+                  className="transition-all duration-300"
+                  style={{ letterSpacing: active === i ? "0.2em" : "0" }}
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+                <span className="bs-display flex-1 text-2xl xl:text-3xl">{s.title}</span>
+                <span className="bs-micro tabular-nums opacity-60">{s.number}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Scrolling descriptions */}
+        <div>
+          {services.map((s, i) => (
+            <div
+              key={s.number}
+              ref={(el) => {
+                blockRefs.current[i] = el
+              }}
+              className="border-b border-[var(--rule-strong)] px-5 lg:px-8 py-14 lg:min-h-[68vh] flex flex-col justify-center"
+            >
+              {/* Mobile keeps its own heading; desktop reads it off the menu */}
+              <div className="flex items-baseline gap-4 mb-6 lg:hidden">
+                <span className="bs-display text-3xl tabular-nums opacity-30">
+                  {s.number}
+                </span>
+                <h3 className="bs-display text-2xl">{s.title}</h3>
+              </div>
+              <p className="hidden lg:block bs-micro mb-6">
+                {s.number} — {s.title}
               </p>
-              <p className="text-sm mt-4 text-[var(--ink-soft)]">
+
+              <p className="text-lg leading-relaxed text-[var(--ink-soft)] max-w-xl">
+                {s.description}
+              </p>
+              <p className="text-sm mt-5 text-[var(--ink-soft)] max-w-xl">
                 <span className="bs-micro">Best for — </span>
-                {service.bestFor}
+                {s.bestFor}
               </p>
-            </div>
-            <div className="px-5 lg:px-8 py-8 border-t lg:border-t-0 border-[var(--rule)]">
-              <div className="flex flex-wrap gap-2">
-                {service.output.split(" · ").map((tag) => (
+              <div className="flex flex-wrap gap-2 mt-8">
+                {s.output.split(" · ").map((tag) => (
                   <span
                     key={tag}
                     className="border border-[var(--rule-strong)] px-3 py-1.5 bs-micro"
@@ -146,25 +185,12 @@ function ServiceRow({ service }: { service: Service }) {
                   </span>
                 ))}
                 <span className="bg-[var(--ink)] text-[var(--paper)] px-3 py-1.5 bs-micro">
-                  {service.delivery}
+                  {s.delivery}
                 </span>
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
-    </Reveal>
-  )
-}
-
-export function ServicesIndex() {
-  return (
-    <section id="services">
-      <SectionHead title="Services" number="1.2" />
-      <div>
-        {services.map((s) => (
-          <ServiceRow key={s.number} service={s} />
-        ))}
       </div>
     </section>
   )

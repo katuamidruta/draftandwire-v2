@@ -70,16 +70,17 @@ export function Manifesto() {
 
     const tween = gsap.fromTo(
       words,
-      { color: "var(--karaoke-dim)" },
+      { color: "var(--karaoke-dim)", autoAlpha: 0.9 },
       {
         color: "var(--ink)",
-        stagger: 0.06,
+        autoAlpha: 1,
+        stagger: 0.05,
         ease: "none",
         scrollTrigger: {
           trigger: el,
-          start: "top 75%",
-          end: "bottom 45%",
-          scrub: 0.4,
+          start: "top 72%",
+          end: "bottom 55%",
+          scrub: 1,
         },
       }
     )

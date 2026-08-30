@@ -1,6 +1,6 @@
 import { SectionHead } from "./furniture"
 import { Reveal } from "./motion"
-import { ArtConcentric, ArtWire } from "./art"
+import { ArtConcentric, ArtWire, ArtHalftone } from "./art"
 
 /* Odin's Crow comparison pattern, 1:1: two frowning columns, one smiling. */
 
@@ -8,7 +8,7 @@ const columns = [
   {
     title: "DIY PR",
     good: false,
-    art: <ArtConcentric className="w-full text-[var(--ink)] opacity-40" />,
+    art: <ArtConcentric className="h-full w-auto text-[var(--ink)] opacity-40" />,
     rows: [
       "Hours lost writing instead of building",
       "No wire access or media relationships",
@@ -20,7 +20,7 @@ const columns = [
   {
     title: "Traditional Agency",
     good: false,
-    art: <ArtWire className="w-full text-[var(--ink)] opacity-40" />,
+    art: <ArtWire className="h-full w-auto text-[var(--ink)] opacity-40" />,
     rows: [
       "Retainers before any work starts",
       "Discovery calls, kickoff calls, sync calls",
@@ -32,7 +32,7 @@ const columns = [
   {
     title: "Draft & Wire",
     good: true,
-    art: null,
+    art: <ArtHalftone className="h-full w-auto text-[var(--paper)] opacity-60" />,
     rows: [
       "Flat quote, pay per deliverable",
       "Email-only. Zero meetings",
@@ -60,13 +60,9 @@ export function Compare() {
             }`}
           >
             <div className="px-5 lg:px-8 pt-10 pb-6">
-              {/* Asset slot 1:1 (square) — swap for an image anytime */}
-              {col.art && <div className="max-w-56 mb-8">{col.art}</div>}
-              {col.good && (
-                <div className="bs-display text-6xl mb-8" aria-hidden="true">
-                  ☺
-                </div>
-              )}
+              {/* Asset slot 1:1 (square) — swap for an image anytime; fixed
+                  height keeps the three column titles aligned */}
+              <div className="h-44 lg:h-56 mb-8 flex items-start">{col.art}</div>
               <h3
                 className={`bs-display text-3xl lg:text-4xl ${
                   col.good ? "" : "opacity-45"
