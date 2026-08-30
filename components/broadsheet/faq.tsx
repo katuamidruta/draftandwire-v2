@@ -1,8 +1,10 @@
 import { SectionHead } from "./furniture"
 import { Reveal } from "./motion"
+import { ArtConcentric } from "./art"
 
-/* Odin's "Does this describe you? 1.6" ledger, 1:1: lettered rows, bold
-   label left, answer right, double hairline rules between entries. */
+/* Odin's "Does this describe you? 1.6", 1:1: small art top-left, lettered
+   ledger on the right with a hairline ruled under every line of text —
+   manuscript paper. */
 
 const faqs = [
   {
@@ -37,23 +39,30 @@ export function Faq() {
   return (
     <section id="faq">
       <SectionHead title="Common questions" number="3.1" />
-      <div className="px-5 lg:px-8 py-10 lg:py-14">
-        {faqs.map((f, i) => (
-          <Reveal key={f.q} delay={Math.min(i, 3) * 50}>
-            <div className="grid grid-cols-[3rem_1fr] lg:grid-cols-[4rem_1fr_1.1fr] gap-x-4 lg:gap-x-8 items-baseline border-t border-[var(--rule-strong)] pt-4">
-              <span className="font-semibold">({letters[i]})</span>
-              <p className="font-semibold text-base lg:text-lg tracking-tight border-b border-[var(--rule-strong)] pb-3">
-                {f.q}
-              </p>
-              <p className="col-start-2 lg:col-start-3 text-base leading-relaxed text-[var(--ink-soft)] border-b border-[var(--rule)] pb-3 pt-3 lg:pt-0">
-                {f.a}
-              </p>
-            </div>
-            {/* Double-rule breather between ledger entries */}
-            <div className="h-3 border-b border-[var(--rule)]" aria-hidden="true" />
-            <div className="h-6" aria-hidden="true" />
+
+      <div className="grid lg:grid-cols-[0.34fr_0.66fr] gap-10 px-5 lg:px-8 py-10 lg:py-14">
+        {/* Small art thumbnail, Odin 1.6 top-left. Asset slot 1:1 — swap for
+            an image anytime */}
+        <div>
+          <Reveal className="w-40 lg:w-44 aspect-square bg-[var(--paper-2)] p-6">
+            <ArtConcentric className="w-full h-full text-[var(--ink)] opacity-70" />
           </Reveal>
-        ))}
+        </div>
+
+        {/* Ruled ledger */}
+        <div>
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={Math.min(i, 3) * 40}>
+              <div className="bs-ruled grid grid-cols-[2.5rem_1fr] lg:grid-cols-[3.5rem_15rem_1fr] gap-x-4 lg:gap-x-8 pb-7 mb-10 text-[15px]">
+                <span className="font-semibold">({letters[i]})</span>
+                <span className="font-semibold tracking-tight">{f.q}</span>
+                <p className="col-start-2 lg:col-start-3 text-[var(--ink-soft)]">
+                  {f.a}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

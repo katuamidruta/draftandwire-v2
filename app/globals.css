@@ -62,7 +62,7 @@ body::before {
   --ink-faint: rgba(17, 17, 17, 0.35);
   --rule: rgba(17, 17, 17, 0.14);
   --rule-strong: rgba(17, 17, 17, 0.85);
-  --karaoke-dim: #ffffff;
+  --karaoke-dim: #f5f4f0; /* identik dengan --paper: kata tak terlihat sebelum reveal */
   --ease-broadsheet: cubic-bezier(0.4, 0, 0, 1);
 }
 
@@ -96,6 +96,20 @@ html.lenis body {
 .bs-rules > span {
   display: block;
   background: var(--ink);
+}
+
+/* Odin 1.6 manuscript ruling: a hairline under every text line. Text must
+   use the same 28px line-height so lines fall in the gaps. */
+.bs-ruled {
+  --ruled-line: 28px;
+  line-height: var(--ruled-line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--ruled-line) - 1px),
+    var(--rule) calc(var(--ruled-line) - 1px),
+    var(--rule) var(--ruled-line)
+  );
 }
 
 /* Manifesto glyph surprise — slow press-mark spin */
