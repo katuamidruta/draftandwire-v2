@@ -29,17 +29,26 @@ export function MicroRow({ left, right }: { left: string; right: string }) {
 export function TickerBar({
   text,
   arrow = "↓",
+  arrowLabel,
   href,
 }: {
   text: string
   arrow?: string
+  arrowLabel?: string
   href?: string
 }) {
   const inner = (
     <div className="flex items-center justify-between px-5 lg:px-8 py-5 lg:py-6">
       <span className="text-xl lg:text-3xl font-medium tracking-tight">{text}</span>
-      <span className="text-2xl lg:text-4xl leading-none" aria-hidden="true">
-        {arrow}
+      <span className="flex items-center gap-3">
+        {arrowLabel && <span className="bs-micro">{arrowLabel}</span>}
+        <span
+          className="text-2xl lg:text-4xl leading-none"
+          style={arrowLabel ? { animation: "scrollNudge 1.6s ease-in-out infinite" } : undefined}
+          aria-hidden="true"
+        >
+          {arrow}
+        </span>
       </span>
     </div>
   )
