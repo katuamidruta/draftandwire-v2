@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import Image from "next/image"
-import { ArrowRight } from "lucide-react"
-import { RevealText } from "@/components/reveal-text"
+import { SectionHead, TickerBar, MicroRow } from "@/components/broadsheet/furniture"
+import { Reveal } from "@/components/broadsheet/motion"
+import { ArtHalftone } from "@/components/broadsheet/art"
 
 export const metadata: Metadata = {
   title: "About — Draft & Wire",
@@ -10,152 +9,110 @@ export const metadata: Metadata = {
     "Draft & Wire is a boutique communications studio for technology companies and online businesses.",
 }
 
+const blocks = [
+  {
+    label: "What we are",
+    items: [
+      "A premium editorial communications studio",
+      "Research-driven and strategy-led",
+      "Focused on visibility, authority, and credibility",
+    ],
+  },
+  {
+    label: "How we work",
+    items: [
+      "Email-first — no discovery calls required",
+      "One revision included on every deliverable",
+      "Google Docs delivery, formatted and ready to use",
+    ],
+  },
+]
+
+const principles = [
+  {
+    title: "Quality over volume",
+    body: "Two well-placed articles outperform twenty mediocre ones. We produce less, better.",
+  },
+  {
+    title: "Earn the placement",
+    body: "Press coverage and search rankings are earned by genuine quality, not manufactured by tricks.",
+  },
+  {
+    title: "Respect the reader",
+    body: "Every piece of content we write must give the reader something worth their time.",
+  },
+]
+
 export default function AboutPage() {
   return (
-    <main className="pt-32">
-      {/* Header */}
-      <div className="px-6 md:px-12 lg:px-20 pb-24">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="inline-flex items-center gap-3 text-sm font-mono text-black/50 mb-6">
-                <span className="w-8 h-px bg-black/30" />
-                ABOUT
-              </span>
-              <h1 className="text-5xl md:text-7xl font-light tracking-tight leading-[0.95]">
-                <RevealText as="span" className="block">A studio built</RevealText>
-                <RevealText as="span" className="block text-black/40" delay={180}>
-                  for serious work.
-                </RevealText>
-              </h1>
+    <main className="pt-14">
+      <div className="px-5 lg:px-8 pt-16 lg:pt-24 pb-10">
+        <h1 className="bs-display text-[clamp(2.6rem,8vw,7rem)]">
+          A studio built
+          <br />
+          <span className="opacity-40">for serious work.</span>
+        </h1>
+      </div>
+      <MicroRow left="About" right="Est. 2026" />
+
+      <div className="grid lg:grid-cols-2 border-b border-[var(--rule-strong)]">
+        <div className="px-5 lg:px-8 py-12 space-y-6 lg:border-r border-[var(--rule-strong)]">
+          <p className="text-xl leading-relaxed">
+            Draft &amp; Wire is a boutique communications studio for technology
+            companies and online businesses that want to be taken seriously.
+          </p>
+          <p className="text-base leading-relaxed text-[var(--ink-soft)]">
+            We write press releases, content, and research — and distribute it
+            through the channels where it will actually be read. Everything we
+            produce must pass one test: would a competent editor publish this
+            without embarrassment?
+          </p>
+          <p className="text-base leading-relaxed text-[var(--ink-soft)]">
+            We are not a growth-hacking agency. We are not an AI content mill. We
+            are not a spam distributor. We are a small, focused team that does
+            precise, high-quality work for a limited number of clients.
+          </p>
+        </div>
+
+        <div>
+          <Reveal className="border-b border-[var(--rule)] p-10 flex justify-center bg-[var(--paper-2)]">
+            {/* Asset slot 1:1 — swap for a studio image anytime */}
+            <ArtHalftone className="w-full max-w-72 text-[var(--ink)]" />
+          </Reveal>
+          {blocks.map((block) => (
+            <div key={block.label} className="px-5 lg:px-8 py-8 border-b border-[var(--rule)] last:border-b-0">
+              <p className="bs-micro mb-4">{block.label}</p>
+              <ul className="space-y-2">
+                {block.items.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-base text-[var(--ink-soft)]">
+                    <span aria-hidden="true">—</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="hidden lg:flex justify-end">
-              <Image
-                src="/logo-transparent.png"
-                alt="Draft & Wire"
-                width={400}
-                height={188}
-                className="object-contain opacity-80"
-                priority
-              />
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Main content */}
-      <div className="px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
-        <div className="max-w-6xl mx-auto py-24">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-            <div className="space-y-8">
-              <p className="text-xl text-black/60 leading-relaxed">
-                Draft & Wire is a boutique communications studio for technology companies
-                and online businesses that want to be taken seriously.
-              </p>
-              <p className="text-base text-black/50 leading-relaxed">
-                We write press releases, content, and research — and distribute it through
-                the channels where it will actually be read. Everything we produce must pass
-                one test: would a competent editor publish this without embarrassment?
-              </p>
-              <p className="text-base text-black/50 leading-relaxed">
-                We are not a growth-hacking agency. We are not an AI content mill. We are
-                not a spam distributor. We are a small, focused team that does precise,
-                high-quality work for a limited number of clients.
-              </p>
-            </div>
-
-            <div className="space-y-12">
-              {[
-                {
-                  label: "What we are",
-                  items: [
-                    "A premium editorial communications studio",
-                    "Research-driven and strategy-led",
-                    "Focused on visibility, authority, and credibility",
-                  ],
-                },
-                {
-                  label: "How we work",
-                  items: [
-                    "Email-first — no discovery calls required",
-                    "One revision included on every deliverable",
-                    "Google Docs delivery, formatted and ready to use",
-                  ],
-                },
-              ].map((block) => (
-                <div key={block.label}>
-                  <div className="text-[11px] tracking-widest text-black/40 uppercase mb-4">
-                    {block.label}
-                  </div>
-                  <ul className="space-y-2">
-                    {block.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-black/55">
-                        <span className="text-black/35 mt-1">—</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Principles */}
-      <div className="px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
-        <div className="max-w-6xl mx-auto py-24">
-          <div className="mb-12">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-black/50 mb-4">
-              <span className="w-8 h-px bg-black/30" />
-              WHAT WE BELIEVE
-            </span>
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight">
-              Our principles.
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-12">
-            {[
-              {
-                title: "Quality over volume",
-                body: "Two well-placed articles outperform twenty mediocre ones. We produce less, better.",
-              },
-              {
-                title: "Earn the placement",
-                body: "Press coverage and search rankings are earned by genuine quality, not manufactured by tricks.",
-              },
-              {
-                title: "Respect the reader",
-                body: "Every piece of content we write must give the reader something worth their time.",
-              },
-            ].map((p) => (
-              <div key={p.title}>
-                <h3 className="text-lg font-light mb-3">{p.title}</h3>
-                <p className="text-sm text-black/45 leading-relaxed">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div className="px-6 md:px-12 lg:px-20 border-t border-black/[0.06] py-24">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-3">
-              Work with us.
-            </h2>
-            <p className="text-black/50">No calls required. Just tell us what you need.</p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center bg-[#111] text-white rounded-full px-8 h-14 text-base hover:bg-[#333] transition-colors group shrink-0"
+      <SectionHead title="Our principles" number="A.1" />
+      <div className="grid md:grid-cols-3 border-b border-[var(--rule-strong)]">
+        {principles.map((p, i) => (
+          <Reveal
+            key={p.title}
+            delay={i * 80}
+            className={`px-5 lg:px-8 py-10 ${
+              i < principles.length - 1 ? "border-b md:border-b-0 md:border-r" : ""
+            } border-[var(--rule-strong)]`}
           >
-            Get a Quote
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+            <p className="bs-micro mb-3">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="bs-display text-2xl mb-4">{p.title}</h3>
+            <p className="text-base leading-relaxed text-[var(--ink-soft)]">{p.body}</p>
+          </Reveal>
+        ))}
       </div>
+
+      <TickerBar text="Work with us. No calls required." arrow="→" href="/#contact" />
     </main>
   )
 }

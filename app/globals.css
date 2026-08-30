@@ -52,6 +52,78 @@ body::before {
   }
 }
 
+/* ── Broadsheet redesign tokens ─────────────────────────────── */
+:root {
+  --paper: #F5F4F0;
+  --paper-2: #EAE8E2;
+  --paper-3: #DEDAD2;
+  --ink: #111111;
+  --ink-soft: rgba(17, 17, 17, 0.55);
+  --ink-faint: rgba(17, 17, 17, 0.35);
+  --rule: rgba(17, 17, 17, 0.14);
+  --rule-strong: rgba(17, 17, 17, 0.85);
+  --karaoke-dim: #c9c5bb;
+  --ease-broadsheet: cubic-bezier(0.4, 0, 0, 1);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Micro caption row — 10px uppercase, Odin corner metadata */
+.bs-micro {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 2;
+}
+
+/* Stacked rules block — the broadsheet divider signature */
+.bs-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bs-rules > span {
+  display: block;
+  background: var(--ink);
+}
+
+/* Manifesto glyph surprise — slow press-mark spin */
+@keyframes karaokeSpin {
+  to { transform: rotate(360deg); }
+}
+.karaoke-spin {
+  animation: karaokeSpin 9s linear infinite;
+  transform-origin: center;
+}
+
+/* Display type — tight, near-colliding letterforms */
+.bs-display {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @keyframes marqueeLeft {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }

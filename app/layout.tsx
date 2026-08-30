@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import "./globals.css"
-import { Nav } from "@/components/nav"
-import { Footer } from "@/components/footer"
+import { Masthead } from "@/components/broadsheet/masthead"
+import { Colophon } from "@/components/broadsheet/colophon"
+import { MotionProvider } from "@/components/broadsheet/motion"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://draftandwire.com"),
@@ -30,9 +31,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <Nav />
-        {children}
-        <Footer />
+        <MotionProvider>
+          <Masthead />
+          {children}
+          <Colophon />
+        </MotionProvider>
       </body>
     </html>
   )
