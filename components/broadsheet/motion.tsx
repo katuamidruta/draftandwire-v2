@@ -87,4 +87,50 @@ export function Reveal({
   )
 }
 
+/** Mobile-only scroll-scrubbed entrance: blocks rise and settle with the
+    finger, giving touch layouts their own motion. No-op on desktop. */
+export function MobileScrub({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (prefersReducedMotion()) return
+    if (window.matchMedia("(min-width: 1024px)").matches) return
+
+    const tween = gsap.fromTo(
+      el,
+      { y: 56, scale: 0.96, autoAlpha: 0.3 },
+      {
+        y: 0,
+        scale: 1,
+        autoAlpha: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 96%",
+          end: "top 55%",
+          scrub: 0.6,
+        },
+      }
+    )
+    return () => {
+      tween.scrollTrigger?.kill()
+      tween.kill()
+    }
+  }, [])
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  )
+}
+
 export { gsap, ScrollTrigger }

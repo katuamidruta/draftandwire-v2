@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { SectionHead } from "./furniture"
+import { MobileScrub } from "./motion"
 
 /* SuperHi "Explore" pattern, 1:1: pinned left menu of titles, right column
    scrolls the descriptions; the active title inverts as its block passes. */
@@ -157,6 +158,7 @@ export function ServicesIndex() {
               }}
               className="border-b border-[var(--rule-strong)] px-5 lg:px-8 py-12 lg:py-10 lg:min-h-[calc((100vh-3.5rem)/2.5)] flex flex-col justify-center"
             >
+              <MobileScrub>
               {/* Mobile keeps its own heading; desktop reads it off the menu */}
               <div className="flex items-baseline gap-4 mb-6 lg:hidden">
                 <span className="bs-display text-3xl tabular-nums opacity-30">
@@ -188,6 +190,7 @@ export function ServicesIndex() {
                   {s.delivery}
                 </span>
               </div>
+              </MobileScrub>
             </div>
           ))}
         </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { SectionHead } from "./furniture"
+import { MobileScrub } from "./motion"
 
 const steps = [
   {
@@ -77,7 +78,8 @@ export function Process() {
               }}
               className="border-b border-[color:rgba(245,244,240,0.25)] px-5 lg:px-8 py-16 lg:min-h-[60vh] flex flex-col justify-center"
             >
-              <span className="bs-display text-5xl lg:hidden mb-4 opacity-40">
+              <MobileScrub>
+              <span className="bs-display block text-5xl lg:hidden mb-4 opacity-40">
                 {step.number}
               </span>
               <h3
@@ -92,6 +94,7 @@ export function Process() {
               >
                 {step.description}
               </p>
+              </MobileScrub>
             </div>
           ))}
 

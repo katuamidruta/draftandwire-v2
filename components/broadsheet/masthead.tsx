@@ -14,19 +14,14 @@ const links = [
 
 export function Masthead() {
   const [open, setOpen] = useState(false)
-  // On mobile the masthead stays hidden until the visitor scrolls down.
-  const [hidden, setHidden] = useState(false)
+  // The masthead stays hidden over the hero until the visitor scrolls down.
+  const [hidden, setHidden] = useState(true)
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)")
-    const update = () => setHidden(mq.matches && window.scrollY < 80 && !open)
+    const update = () => setHidden(window.scrollY < 80 && !open)
     update()
     window.addEventListener("scroll", update, { passive: true })
-    mq.addEventListener("change", update)
-    return () => {
-      window.removeEventListener("scroll", update)
-      mq.removeEventListener("change", update)
-    }
+    return () => window.removeEventListener("scroll", update)
   }, [open])
 
   return (
@@ -40,7 +35,7 @@ export function Masthead() {
           <img
             src="/logo-transparent.png"
             alt="Draft & Wire"
-            className="h-9 w-auto"
+            className="h-6 lg:h-7 w-auto"
           />
         </Link>
 

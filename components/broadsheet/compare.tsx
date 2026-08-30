@@ -1,5 +1,5 @@
 import { SectionHead } from "./furniture"
-import { Reveal } from "./motion"
+import { Reveal, MobileScrub } from "./motion"
 import { ArtConcentric, ArtWire, ArtHalftone } from "./art"
 
 /* Odin's Crow comparison pattern, 1:1: two frowning columns, one smiling. */
@@ -59,6 +59,7 @@ export function Compare() {
               col.good ? "bg-[var(--ink)] text-[var(--paper)]" : ""
             }`}
           >
+            <MobileScrub>
             <div className="px-5 lg:px-8 pt-10 pb-6">
               {/* Asset slot 1:1 (square) — swap for an image anytime; fixed
                   height keeps the three column titles aligned */}
@@ -88,6 +89,7 @@ export function Compare() {
                 </li>
               ))}
             </ul>
+            </MobileScrub>
           </Reveal>
         ))}
       </div>
