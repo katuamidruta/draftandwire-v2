@@ -24,17 +24,17 @@ export function Simplicity() {
 
     const tween = gsap.fromTo(
       els,
-      { x: (i) => 120 + i * 140, autoAlpha: 0 },
+      { x: (i) => 160 + i * 180, autoAlpha: 0 },
       {
         x: 0,
         autoAlpha: 1,
-        stagger: 0.12,
-        ease: "power2.out",
+        stagger: 0.35,
+        ease: "power1.out",
         scrollTrigger: {
           trigger: row,
-          start: "top 85%",
-          end: "top 40%",
-          scrub: 1,
+          start: "top 98%",
+          end: "top 12%",
+          scrub: 1.2,
         },
       }
     )
