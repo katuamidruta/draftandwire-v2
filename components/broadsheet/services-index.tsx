@@ -155,7 +155,7 @@ export function ServicesIndex() {
               ref={(el) => {
                 blockRefs.current[i] = el
               }}
-              className="border-b border-[var(--rule-strong)] px-5 lg:px-8 py-12 lg:py-16"
+              className="border-b border-[var(--rule-strong)] px-5 lg:px-8 py-12 lg:py-10 lg:min-h-[calc((100vh-3.5rem)/2.5)] flex flex-col justify-center"
             >
               {/* Mobile keeps its own heading; desktop reads it off the menu */}
               <div className="flex items-baseline gap-4 mb-6 lg:hidden">
