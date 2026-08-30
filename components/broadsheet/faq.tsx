@@ -1,6 +1,6 @@
 import { SectionHead } from "./furniture"
 import { Reveal } from "./motion"
-import { ArtConcentric } from "./art"
+import { ArtQuestion } from "./art"
 
 /* Odin's "Does this describe you? 1.6", 1:1: small art top-left, lettered
    ledger on the right with a hairline ruled under every line of text —
@@ -45,7 +45,7 @@ export function Faq() {
             an image anytime */}
         <div>
           <Reveal className="w-40 lg:w-44 aspect-square bg-[var(--paper-2)] p-6">
-            <ArtConcentric className="w-full h-full text-[var(--ink)] opacity-70" />
+            <ArtQuestion className="w-full h-full text-[var(--ink)] opacity-80" />
           </Reveal>
         </div>
 

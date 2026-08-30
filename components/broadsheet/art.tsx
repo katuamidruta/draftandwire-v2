@@ -105,6 +105,29 @@ export function GlyphEnvelope({ className }: { className?: string }) {
   )
 }
 
+/** Editorial question mark on manuscript ruling — for the FAQ. Aspect 1:1. */
+export function ArtQuestion({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 400 400" className={className} aria-hidden="true">
+      {[300, 330, 360].map((y) => (
+        <rect key={y} x="24" y={y} width="352" height="1.5" fill={stroke} />
+      ))}
+      <text
+        x="200"
+        y="252"
+        textAnchor="middle"
+        fill={stroke}
+        style={{
+          font: "650 300px var(--font-geist-sans), ui-sans-serif, sans-serif",
+          letterSpacing: "-0.04em",
+        }}
+      >
+        ?
+      </text>
+    </svg>
+  )
+}
+
 /** Monochrome payment marks — simplified, brand-safe single-ink versions. */
 export function GlyphPayPal({ className }: { className?: string }) {
   return (
