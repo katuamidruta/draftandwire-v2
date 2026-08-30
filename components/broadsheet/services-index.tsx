@@ -155,7 +155,7 @@ export function ServicesIndex() {
               ref={(el) => {
                 blockRefs.current[i] = el
               }}
-              className="border-b border-[var(--rule-strong)] px-5 lg:px-8 py-14 lg:min-h-[68vh] flex flex-col justify-center"
+              className="border-b border-[var(--rule-strong)] px-5 lg:px-8 py-12 lg:py-16"
             >
               {/* Mobile keeps its own heading; desktop reads it off the menu */}
               <div className="flex items-baseline gap-4 mb-6 lg:hidden">
@@ -168,10 +168,10 @@ export function ServicesIndex() {
                 {s.number} — {s.title}
               </p>
 
-              <p className="text-lg leading-relaxed text-[var(--ink-soft)] max-w-xl">
+              <p className="text-lg lg:text-xl leading-relaxed text-[var(--ink-soft)]">
                 {s.description}
               </p>
-              <p className="text-sm mt-5 text-[var(--ink-soft)] max-w-xl">
+              <p className="text-sm mt-5 text-[var(--ink-soft)]">
                 <span className="bs-micro">Best for — </span>
                 {s.bestFor}
               </p>
