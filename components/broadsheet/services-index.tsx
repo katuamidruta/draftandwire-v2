@@ -121,13 +121,13 @@ export function ServicesIndex() {
       <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
         {/* Pinned menu — SuperHi Explore left panel */}
         <div className="hidden lg:block border-r border-[var(--rule-strong)]">
-          <div className="sticky top-14 h-[calc(100vh-3.5rem)] flex flex-col justify-center gap-2 p-8">
+          <div className="sticky top-14 h-[calc(100vh-3.5rem)] flex flex-col gap-2 p-8">
             {services.map((s, i) => (
               <button
                 key={s.number}
                 type="button"
                 onClick={() => jumpTo(i)}
-                className={`group flex items-center gap-4 border px-5 py-3 text-left transition-colors duration-300 ${
+                className={`group flex flex-1 items-center gap-4 border px-5 text-left transition-colors duration-300 ${
                   active === i
                     ? "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]"
                     : "border-[var(--rule-strong)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
