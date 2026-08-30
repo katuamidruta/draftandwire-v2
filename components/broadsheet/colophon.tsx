@@ -1,38 +1,99 @@
-import { RulesStack, MicroRow } from "./furniture"
+"use client"
+
+import { GlyphEnvelope } from "./art"
+
+/* Odin's Crow footer, 1:1: mega wordmark marquee, project row + stacked nav
+   links, "Get in touch" mega link bottom-left, colophon micro bottom-right. */
+
+const navLinks = [
+  ["What we do", "/#what-we-do"],
+  ["Services", "/#services"],
+  ["Why us", "/#why-us"],
+  ["Process", "/#process"],
+  ["FAQ", "/#faq"],
+]
+
+function WordmarkMarquee() {
+  const items = Array.from({ length: 6 }, (_, i) => (
+    <span key={i} className="bs-display whitespace-nowrap px-8 text-[clamp(4rem,11vw,10.5rem)]">
+      Draft &amp; Wire&nbsp;&nbsp;—
+    </span>
+  ))
+  return (
+    <div className="overflow-hidden py-10 lg:py-16">
+      <div
+        className="flex w-max"
+        style={{ animation: "marqueeLeft 60s linear infinite" }}
+      >
+        <div className="flex">{items}</div>
+        <div className="flex" aria-hidden="true">{items}</div>
+      </div>
+    </div>
+  )
+}
 
 export function Colophon() {
+  const backToTop = () => window.scrollTo({ top: 0, behavior: "smooth" })
+
   return (
-    <footer>
-      <div className="py-3">
-        <RulesStack />
-      </div>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 px-5 lg:px-8 py-10">
+    <footer className="pt-6">
+      <WordmarkMarquee />
+
+      <div className="grid lg:grid-cols-2 gap-x-24 gap-y-12 px-5 lg:px-8 pb-24">
+        {/* Start-a-project row — Odin's newsletter slot, adapted */}
         <div>
-          <p className="bs-display text-4xl lg:text-6xl">Draft &amp; Wire</p>
-          <p className="text-base text-[var(--ink-soft)] mt-2">
-            Write better. Reach further.
+          <a
+            href="/#contact"
+            className="group flex items-end justify-between border-b border-[var(--rule-strong)] pb-3 text-xl lg:text-2xl tracking-tight"
+          >
+            Start a project *
+            <span className="transition-transform group-hover:translate-x-1.5" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <p className="bs-micro mt-3 max-w-xs opacity-70">
+            Tell us what you need. We reply within one business day — everything
+            in writing.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-x-7 gap-y-2">
-          {[
-            ["Services", "/#services"],
-            ["Process", "/#process"],
-            ["FAQ", "/#faq"],
-            ["Contact", "/#contact"],
-          ].map(([label, href]) => (
-            <a key={href} href={href} className="bs-micro hover:opacity-50 transition-opacity">
+
+        {/* Stacked nav, hairline above each row */}
+        <nav>
+          {navLinks.map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="block border-t border-[var(--rule-strong)] py-1.5 text-lg tracking-tight hover:opacity-50 transition-opacity"
+            >
               {label}
             </a>
           ))}
-          <a
-            href="mailto:hello@draftandwire.com"
-            className="bs-micro underline underline-offset-4 hover:opacity-50 transition-opacity"
+          <button
+            type="button"
+            onClick={backToTop}
+            className="flex w-full items-center justify-between border-y border-[var(--rule-strong)] py-1.5 text-lg tracking-tight hover:opacity-50 transition-opacity"
           >
-            hello@draftandwire.com
-          </a>
+            Back to top
+            <span aria-hidden="true">↑</span>
+          </button>
         </nav>
       </div>
-      <MicroRow left="© 2026 Draft & Wire" right="Email-only studio" />
+
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 px-5 lg:px-8 pb-8">
+        <a
+          href="mailto:hello@draftandwire.com"
+          className="group flex items-center gap-4 lg:gap-5"
+        >
+          <GlyphEnvelope className="w-9 lg:w-12 h-auto" />
+          <span className="bs-display text-4xl lg:text-6xl underline underline-offset-8 decoration-[3px] group-hover:opacity-60 transition-opacity">
+            Get in touch
+          </span>
+        </a>
+        <div className="flex items-center gap-10">
+          <span className="bs-micro">© 2026 Draft &amp; Wire</span>
+          <span className="bs-micro">Website by rwxstudio</span>
+        </div>
+      </div>
     </footer>
   )
 }

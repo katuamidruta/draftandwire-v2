@@ -1,8 +1,37 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { gsap, prefersReducedMotion } from "./motion"
 import { RulesStack, MicroRow, TickerBar } from "./furniture"
+
+function ScrollCue() {
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY < 80)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+
+  return (
+    <a
+      href="/#what-we-do"
+      aria-label="Scroll down"
+      className="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-1.5 bg-[var(--ink)] text-[var(--paper)] px-4 py-3 transition-opacity duration-500"
+      style={{ opacity: visible ? 1 : 0, pointerEvents: visible ? "auto" : "none" }}
+    >
+      <span className="bs-micro">Scroll</span>
+      <span
+        className="text-xl leading-none"
+        style={{ animation: "scrollNudge 1.6s ease-in-out infinite" }}
+        aria-hidden="true"
+      >
+        ↓
+      </span>
+    </a>
+  )
+}
 
 export function Hero() {
   const wordmarkRef = useRef<HTMLHeadingElement>(null)
@@ -22,6 +51,7 @@ export function Hero() {
 
   return (
     <section className="pt-14">
+      <ScrollCue />
       {/* Odin first screen: one full viewport — open paper above, the
           wordmark settles low, micro-row + rules + ticker anchor the base */}
       <div className="min-h-[calc(100vh-3.5rem)] flex flex-col justify-end">
