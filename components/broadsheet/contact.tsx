@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { SectionHead } from "./furniture"
 import { Reveal } from "./motion"
+import { GlyphPayPal, GlyphWise, GlyphTether } from "./art"
 
 const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? ""
 
@@ -209,9 +210,24 @@ export function Contact() {
               </p>
             </div>
             <div>
-              <p className="bs-micro mb-2">Payment</p>
+              <p className="bs-micro mb-3">Payment</p>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {[
+                  { icon: <GlyphPayPal className="w-4 h-4" />, label: "PayPal invoice" },
+                  { icon: <GlyphWise className="w-4 h-4" />, label: "Wise wire" },
+                  { icon: <GlyphTether className="w-4 h-4" />, label: "USDT TRC-20" },
+                ].map((m) => (
+                  <span
+                    key={m.label}
+                    className="inline-flex items-center gap-2 border border-[var(--rule-strong)] px-3 py-2 text-sm tracking-tight"
+                  >
+                    {m.icon}
+                    {m.label}
+                  </span>
+                ))}
+              </div>
               <p className="text-base text-[var(--ink-soft)] leading-relaxed">
-                PayPal invoice · Wise wire · USDT (TRC-20). Pay before work begins.
+                Pay before work begins.
               </p>
             </div>
           </div>

@@ -35,12 +35,13 @@ export function Masthead() {
       style={{ transform: hidden ? "translateY(-100%)" : "translateY(0)" }}
     >
       <div className="flex items-center justify-between px-5 lg:px-8 h-14">
-        <Link
-          href="/"
-          className="font-semibold tracking-tight text-lg"
-          onClick={() => setOpen(false)}
-        >
-          Draft &amp; Wire
+        <Link href="/" onClick={() => setOpen(false)} aria-label="Draft & Wire — home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-transparent.png"
+            alt="Draft & Wire"
+            className="h-9 w-auto"
+          />
         </Link>
 
         {/* Odin-style: plain text links, envelope + underlined CTA far right */}

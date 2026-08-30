@@ -105,6 +105,47 @@ export function GlyphEnvelope({ className }: { className?: string }) {
   )
 }
 
+/** Monochrome payment marks — simplified, brand-safe single-ink versions. */
+export function GlyphPayPal({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <g transform="skewX(-8)">
+        <path
+          d="M9 3h6a4.4 4.4 0 0 1 0 8.8h-3.4L10.4 19H6.8L9 3z"
+          fill={stroke}
+          opacity="0.45"
+        />
+        <path
+          d="M11.6 6h6a4.4 4.4 0 0 1 0 8.8h-3.4L13 22H9.4L11.6 6z"
+          fill={stroke}
+        />
+      </g>
+    </svg>
+  )
+}
+
+export function GlyphWise({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        d="M4 3h15l-3.2 5.2h4.7L7.6 22l2.6-8.3H5.4l3.2-5.2H4.6L4 3z"
+        fill={stroke}
+      />
+    </svg>
+  )
+}
+
+export function GlyphTether({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+      <circle cx="12" cy="12" r="10.5" stroke={stroke} strokeWidth="2" />
+      <rect x="7" y="6.6" width="10" height="2.1" fill={stroke} />
+      <rect x="10.95" y="6.6" width="2.1" height="10.8" fill={stroke} />
+      <rect x="8.2" y="10.4" width="7.6" height="1.7" fill={stroke} />
+    </svg>
+  )
+}
+
 /** Inline glyph — asterisk/press mark, for the manifesto. */
 export function GlyphAsterisk({ className }: { className?: string }) {
   return (

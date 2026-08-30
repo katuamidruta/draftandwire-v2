@@ -14,9 +14,22 @@ const navLinks = [
 ]
 
 function WordmarkMarquee() {
-  const items = Array.from({ length: 6 }, (_, i) => (
-    <span key={i} className="bs-display whitespace-nowrap px-8 text-[clamp(4rem,11vw,10.5rem)]">
-      Draft &amp; Wire&nbsp;&nbsp;—
+  // Alternating monogram / wordmark keeps the typographic rhythm while
+  // putting the actual logo on display.
+  const items = Array.from({ length: 4 }, (_, i) => (
+    <span
+      key={i}
+      className="bs-display flex items-center whitespace-nowrap px-8 gap-16 text-[clamp(4rem,11vw,10.5rem)]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo-transparent.png"
+        alt=""
+        className="h-[clamp(3rem,8vw,7.5rem)] w-auto"
+      />
+      <span aria-hidden="true">—</span>
+      <span>Draft &amp; Wire</span>
+      <span aria-hidden="true">—</span>
     </span>
   ))
   return (
