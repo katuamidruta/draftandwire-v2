@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { SectionHead } from "./furniture"
 import { Reveal } from "./motion"
 import { GlyphPayPal, GlyphWise, GlyphTether } from "./art"
@@ -15,11 +15,29 @@ const services = [
   "Not sure — help me decide",
 ]
 
+// Spam guard. Gambling-spam vocabulary (Indonesian judi terms never appear in a
+// legitimate English-language PR inquiry) + link-stuffing. Blocked submissions get
+// the same silent fake-success as the honeypot so bots don't learn the filter.
+const SPAM_PATTERN =
+  /judi|togel|gacor|maxwin|jackpot|scatter\s*hitam|situs\s*(slot|resmi|terpercaya)|slot\s*(88|777|online|dana|pulsa|gacor|demo)|rtp\s*(live|slot)|bandar\s*(judi|togel|bola|slot)|casino\s*online|poker\s*online|deposit\s*(pulsa|dana|murah)|link\s*alternatif|daftar\s*(situs|slot)|bonus\s*new\s*member|bo\s*slot|sbobet|pragmatic\s*play|toto\s*(gelap|4d)/i
+
+// Minimum ms between page load and submit — no human reads the page, scrolls to
+// the form, and fills five fields this fast.
+const MIN_FILL_MS = 4000
+
+function looksLikeSpam(f: { name: string; email: string; company: string; message: string }) {
+  const text = `${f.name} ${f.email} ${f.company} ${f.message}`
+  if (SPAM_PATTERN.test(text)) return true
+  if ((text.match(/https?:\/\//gi)?.length ?? 0) > 2) return true
+  return false
+}
+
 const fieldCls =
   "w-full bg-transparent border-0 border-b border-[var(--rule-strong)] px-0 py-3 text-lg text-[var(--ink)] focus:outline-none focus:border-b-2 transition-all placeholder:text-[var(--ink-faint)] rounded-none"
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle")
+  const mountedAt = useRef(Date.now())
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -38,8 +56,9 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    // Honeypot tripped — silently accept, never send (bots think they succeeded)
-    if (form._gotcha) {
+    // Honeypot tripped, submitted inhumanly fast, or gambling/link spam —
+    // silently accept, never send (bots think they succeeded)
+    if (form._gotcha || Date.now() - mountedAt.current < MIN_FILL_MS || looksLikeSpam(form)) {
       setStatus("done")
       return
     }
