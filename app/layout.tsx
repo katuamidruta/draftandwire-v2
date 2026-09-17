@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Draft & Wire — Write Better. Reach Further.",
   description:
     "We write press releases and content — then distribute them where it matters.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Draft & Wire — Write Better. Reach Further.",
     description: "We write press releases and content — then distribute them where it matters.",

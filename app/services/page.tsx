@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Services — Draft & Wire",
   description:
     "Eight content and communications services for startups and online businesses. Research-backed writing, press release distribution, SEO, AEO, and more.",
+  alternates: { canonical: "/services/" },
 }
 
 export default function ServicesPage() {

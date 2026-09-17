@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Contact — Draft & Wire",
   description:
     "Get a quote. Tell us what you need and we'll respond within one business day.",
+  alternates: { canonical: "/contact/" },
 }
 
 export default function ContactPage() {

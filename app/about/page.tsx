@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "About — Draft & Wire",
   description:
     "Draft & Wire is a boutique communications studio for technology companies and online businesses.",
+  alternates: { canonical: "/about/" },
 }
 
 const blocks = [
