@@ -4,11 +4,9 @@ export const dynamic = "force-static"
 
 const BASE = "https://draftandwire.com"
 
+// One-page site: the home page is the only indexable route. The former
+// /services/, /about/ and /contact/ pages were folded into it on 2026-09-18
+// and now 301 to their section anchors via public/_redirects.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${BASE}/`, changeFrequency: "monthly", priority: 1 },
-    { url: `${BASE}/services/`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/about/`, changeFrequency: "yearly", priority: 0.5 },
-    { url: `${BASE}/contact/`, changeFrequency: "yearly", priority: 0.8 },
-  ]
+  return [{ url: `${BASE}/`, changeFrequency: "monthly", priority: 1 }]
 }

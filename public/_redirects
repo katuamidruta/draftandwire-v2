@@ -1,0 +1,9 @@
+# Retired subpages -> their section on the one-page home.
+# Kept as 301s because these URLs were live on draftandwire.com from June to
+# August 2026 and may still be linked or bookmarked.
+/services/ /#services 301
+/about/ /#what-we-do 301
+/contact/ /#contact 301
+/services /#services 301
+/about /#what-we-do 301
+/contact /#contact 301
